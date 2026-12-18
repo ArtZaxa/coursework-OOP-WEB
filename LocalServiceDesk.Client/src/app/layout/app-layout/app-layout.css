@@ -10,9 +10,8 @@
 
 .side-nav > a {
   content: "";
-  position: absolute;
   left: 0;
-  bottom: 0;
+  bottom: 2;
   width: 120%; 
   height: 2px;
   background: black;
