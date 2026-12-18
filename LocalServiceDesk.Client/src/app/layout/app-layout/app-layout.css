@@ -2,6 +2,10 @@
 :host {
   display: block;
 }
+
+.brand{
+  transform: rotate(-1.2deg);
+}
 /* Отступ сохраняет одинаковое расположение меню после удаления лишнего заголовка. */
 .sidebar > .side-nav {
   margin-top: 38px;
