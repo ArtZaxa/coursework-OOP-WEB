@@ -25,6 +25,7 @@
   transform: rotate(var(--angle, 0deg));
 }
 .group-card:hover {
+  transform: translateY(-2px);
   border-color: #a7b42b;
 }
 .group-card-top {
@@ -66,9 +67,9 @@
   padding-top: 14px;
 }
 
-/* Папки групп слегка сдвинуты, сохраняя общую сетку. */
+/* Папки групп слегка сдвинуты, сохраняя общую сетку.
 @media (min-width: 821px) {
   .group-card:nth-child(2n) {
     transform: translateY(5px);
   }
-}
+} */
