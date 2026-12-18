@@ -12,6 +12,7 @@
   border-radius: 3px;
   background: #fbfaf5;
   box-shadow: var(--shadow);
+  transform: rotate(--angle);
 }
 .metric-caption {
   color: #67675d;

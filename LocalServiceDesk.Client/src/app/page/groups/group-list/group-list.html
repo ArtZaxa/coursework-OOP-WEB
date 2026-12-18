@@ -35,9 +35,9 @@
     <button class="button button-secondary" type="button" (click)="load()">Повторить</button>
   </section>
 } @else if (groups().length) {
-  <div class="groups-grid" [style.--angle]="getRandomAngle()">
+  <div class="groups-grid" >
     @for (group of groups(); track group.id) {
-      <article class="group-card">
+      <article class="group-card" [style.--angle]="getRandomAngle()" >
         <div class="group-card-top">
           <span class="group-mark group-mark-large">{{ group.name.slice(0, 1).toUpperCase() }}</span>
           <span class="role-pill" [class.role-admin]="group.role === 'Administrator'">

@@ -44,4 +44,10 @@ export class DashboardPage implements OnInit {
   load(): void {
     this.dashboard.load();
   }
+
+
+  getRandomAngle(): string {
+    const angle = (Math.random() * 8 - 5).toFixed(2);
+    return `${angle}deg`;
+  }
 }

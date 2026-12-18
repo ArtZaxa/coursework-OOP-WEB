@@ -65,7 +65,7 @@
   padding: 10px 11px 15px;
   border: 1px solid var(--ink);
   background: #e4e1d6;
-  transform: rotate(.7deg);
+  transform: rotate(3deg);
 }
 .sketch-column {
   display: flex;
@@ -115,6 +115,7 @@
   border: 1px solid var(--ink);
   background: var(--surface);
   box-shadow: 6px 6px 0 var(--ink);
+  transform: rotate(5deg);
 }
 .auth-card::before {
   position: absolute;

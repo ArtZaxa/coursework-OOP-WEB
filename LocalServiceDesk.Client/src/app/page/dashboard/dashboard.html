@@ -19,19 +19,19 @@
   </section>
 } @else if (overview(); as data) {
   <section class="metrics-grid">
-    <article class="metric-card">
+    <article class="metric-card" [style.--angle]="getRandomAngle()" >
       <span class="metric-caption">Все группы</span>
       <strong>{{ data.groups.length }}</strong>
     </article>
-    <article class="metric-card">
+    <article class="metric-card" [style.--angle]="getRandomAngle()">
       <span class="metric-caption">Открытые</span>
       <strong>{{ data.openCount }}</strong>
     </article>
-    <article class="metric-card">
+    <article class="metric-card" [style.--angle]="getRandomAngle()">
       <span class="metric-caption">В работе</span>
       <strong>{{ data.inProgressCount }}</strong>
     </article>
-    <article class="metric-card">
+    <article class="metric-card" [style.--angle]="getRandomAngle()">
       <span class="metric-caption">Выполнено</span>
       <strong>{{ data.doneCount }}</strong>
     </article>

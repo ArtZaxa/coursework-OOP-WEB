@@ -13,7 +13,6 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 15px;
-  transform: rotate(var(--angle, 0deg));
 }
 .group-card {
   min-width: 0;
@@ -23,6 +22,7 @@
   background: #fbfaf5;
   box-shadow: var(--shadow);
   transition: transform .18s, border-color .18s;
+  transform: rotate(var(--angle, 0deg));
 }
 .group-card:hover {
   transform: translateY(-2px);
