@@ -8,11 +8,6 @@
   transform: rotate(3.5deg);
 }
 
-.side-nav > a::after {
-  content: "";
-  left: 0;
-  bottom: 2;
-  width: 80%; 
-  height: 2px;
-  background: black;
+.side-nav > a {
+  text-decoration: underline;
 }
