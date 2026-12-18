@@ -5,4 +5,15 @@
 /* Отступ сохраняет одинаковое расположение меню после удаления лишнего заголовка. */
 .sidebar > .side-nav {
   margin-top: 38px;
+  transform: rotate(3.5deg);
+}
+
+.side-nav > a {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 120%; 
+  height: 2px;
+  background: black;
 }
