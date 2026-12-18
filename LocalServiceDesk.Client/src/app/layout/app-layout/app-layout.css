@@ -8,7 +8,7 @@
   transform: rotate(3.5deg);
 }
 
-.side-nav > a {
+.side-nav > a::after {
   content: "";
   left: 0;
   bottom: 2;
