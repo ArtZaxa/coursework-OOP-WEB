@@ -97,7 +97,7 @@
       <div class="section-heading">
         <h2>Мои задачи</h2>
       </div>
-      <div class="panel side-stat-card">
+      <div class="panel side-stat-card" [style.--angle]="getRandomAngle()">
         <div class="side-stat-number">{{ data.myTasks.length }}</div>
         <p>Задач назначено на вас</p>
         <a class="text-link" routerLink="/dashboard/my-tasks">Открыть список</a>

@@ -14,6 +14,11 @@
 .ticket-overview-panel, .comments-panel, .workflow-panel, .history-panel {
   padding: 20px;
 }
+
+.workflow-panel, .history-panel{
+  transform: rotate(3deg);
+}
+
 .ticket-detail-top {
   display: flex;
   align-items: center;

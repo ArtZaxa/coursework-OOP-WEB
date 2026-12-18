@@ -147,6 +147,7 @@
 }
 .side-stat-card {
   padding: 18px;
+  transform: rotate(var(--angle, 0deg));
 }
 .side-stat-number {
   color: #505a23;
