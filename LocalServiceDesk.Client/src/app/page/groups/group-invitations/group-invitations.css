@@ -62,3 +62,7 @@
   outline: 2px solid #5664dc;
   outline-offset: -2px;
 }
+
+.button-primary{
+  margin-left: 16px;
+}
