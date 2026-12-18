@@ -1,23 +1,32 @@
 <!-- Левая часть содержит краткое описание процесса, правая — форму входа. -->
 <main class="auth-page">
+  <!-- Бумажная панель с условным эскизом доски заявок. -->
   <section class="auth-aside">
     <a class="brand auth-brand" routerLink="/login">
-      <span class="brand-mark">L</span>
-      <span class="brand-copy"><strong>local desk</strong><small>УПРАВЛЕНИЕ ЗАДАЧАМИ</small></span>
+      <span class="brand-mark" aria-hidden="true">L</span>
+      <span class="brand-copy"><strong>local desk</strong><small>Service Desk</small></span>
     </a>
     <div class="auth-aside-content">
-      <h1>Задачи команды<br><em>под контролем.</em></h1>
-      <p>Создавайте группы, распределяйте задачи и отслеживайте их выполнение.</p>
-      <div class="auth-feature-list">
-        <div><span>01</span><p><strong>Рабочие группы</strong><small>Независимые команды и роли</small></p></div>
-        <div><span>02</span><p><strong>Задачи и статусы</strong><small>Общий список и Kanban-доски</small></p></div>
-        <div><span>03</span><p><strong>История изменений</strong><small>Комментарии и ход выполнения</small></p></div>
+      <h1>Рабочий<br>контур <em>задач.</em></h1>
+      <p>Группы, заявки и статусы в одном месте.</p>
+      <div class="board-sketch" aria-hidden="true">
+        <div class="sketch-column">
+          <i></i><span></span><span></span>
+        </div>
+        <div class="sketch-column">
+          <i></i><span></span><span></span><span></span>
+        </div>
+        <div class="sketch-column">
+          <i></i><span></span>
+        </div>
       </div>
     </div>
   </section>
   <section class="auth-main">
+    <a class="mobile-auth-brand" routerLink="/login">local desk</a>
     <div class="auth-card">
-      <div class="auth-card-heading"><h2>Войти в систему</h2><p>Введите данные своей учётной записи.</p></div>
+      <!-- Реактивная форма входа. -->
+      <div class="auth-card-heading"><h2>Войти в систему</h2></div>
       <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
         <label class="form-field">
           <span>Email</span>
@@ -30,7 +39,7 @@
             maxlength="254"
             [attr.aria-invalid]="showError('email')"
             [attr.aria-describedby]="showError('email') ? 'login-email-error' : null"
-            >
+          >
           <small id="login-email-error" class="field-error" [hidden]="!showError('email')">{{ fieldError('email') }}</small>
         </label>
         <label class="form-field">
@@ -43,7 +52,7 @@
             maxlength="128"
             [attr.aria-invalid]="showError('password')"
             [attr.aria-describedby]="showError('password') ? 'login-password-error' : null"
-            >
+          >
           <small id="login-password-error" class="field-error" [hidden]="!showError('password')">{{ fieldError('password') }}</small>
         </label>
         @if (errorMessage()) {
@@ -51,7 +60,6 @@
         }
         <button class="button button-primary button-full" type="submit" [disabled]="loading()">
           <span>{{ loading() ? 'Входим…' : 'Войти' }}</span>
-          <span class="button-arrow">→</span>
         </button>
       </form>
       <div class="auth-switch">Нет учётной записи? <a routerLink="/register">Зарегистрироваться</a></div>

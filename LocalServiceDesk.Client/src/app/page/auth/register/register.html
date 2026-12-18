@@ -1,60 +1,58 @@
 <!-- Регистрационная форма доступна только при включённой публичной регистрации. -->
 <main class="auth-page auth-page-register">
+  <!-- Бумажная панель с условным эскизом доски заявок. -->
   <section class="auth-aside">
     <a class="brand auth-brand" routerLink="/login">
-      <span class="brand-mark">L</span>
-      <span class="brand-copy"><strong>local desk</strong><small>УПРАВЛЕНИЕ ЗАДАЧАМИ</small></span>
+      <span class="brand-mark" aria-hidden="true">L</span>
+      <span class="brand-copy"><strong>local desk</strong><small>Service Desk</small></span>
     </a>
     <div class="auth-aside-content">
-      <h1>Создайте<br><em>аккаунт.</em></h1>
-      <p>После регистрации заявка поступит на проверку. Доступ к рабочим группам открывается после одобрения.</p>
-      <div class="auth-step-card">
-        <span class="step-number">01</span>
-        <div><strong>Регистрация</strong><small>Заполните данные и отправьте заявку</small></div>
-      </div>
-      <div class="auth-step-card">
-        <span class="step-number">02</span>
-        <div><strong>Проверка</strong><small>Root Administrator рассмотрит заявку</small></div>
-      </div>
-      <div class="auth-step-card">
-        <span class="step-number">03</span>
-        <div><strong>Начало работы</strong><small>После одобрения войдите в систему</small></div>
+      <h1>Новый<br><em>участник.</em></h1>
+      <p>Для входа потребуется одобрение администратора.</p>
+      <div class="board-sketch" aria-hidden="true">
+        <div class="sketch-column">
+          <i></i><span></span><span></span>
+        </div>
+        <div class="sketch-column">
+          <i></i><span></span><span></span><span></span>
+        </div>
+        <div class="sketch-column">
+          <i></i><span></span>
+        </div>
       </div>
     </div>
   </section>
   <section class="auth-main">
+    <a class="mobile-auth-brand" routerLink="/login">local desk</a>
     <div class="auth-card auth-card-wide">
+      <!-- Состояние регистрации и реактивная форма. -->
       @if (success()) {
         <div class="register-success">
           <div class="success-icon">✓</div>
-          <span class="auth-kicker">Заявка отправлена</span>
           <h2>Регистрация завершена</h2>
-          <p>Учётная запись создана и ожидает проверки Root Administrator. До одобрения вход в рабочую область недоступен.</p>
-          <a class="button button-primary button-full" routerLink="/login">Перейти ко входу <span class="button-arrow">→</span></a>
+          <p>Учётная запись создана и ожидает одобрения администратора. До одобрения вход в рабочую область недоступен.</p>
+          <a class="button button-primary button-full" routerLink="/login">Перейти ко входу</a>
         </div>
       } @else if (statusLoading()) {
         <div class="auth-card-heading">
-          <span class="auth-kicker">Проверка регистрации</span>
           <h2>Регистрация</h2>
           <p>Проверяем, открыта ли регистрация в системе…</p>
         </div>
         <div class="loading-line"></div>
       } @else if (errorMessage() && !registrationEnabled()) {
         <div class="auth-card-heading">
-          <span class="auth-kicker">Ошибка подключения</span>
           <h2>Не удалось проверить регистрацию</h2>
           <p>{{ errorMessage() }}</p>
         </div>
         <a class="button button-primary button-full" routerLink="/login">Вернуться ко входу</a>
       } @else if (!registrationEnabled()) {
         <div class="auth-card-heading">
-          <span class="auth-kicker">Регистрация закрыта</span>
           <h2>Сейчас нельзя создать аккаунт</h2>
-          <p>Публичная регистрация отключена Root Administrator. Если учётная запись уже подтверждена, перейдите ко входу.</p>
+          <p>Публичная регистрация отключена администратором. Если учётная запись уже подтверждена, перейдите ко входу.</p>
         </div>
-        <a class="button button-primary button-full" routerLink="/login">Перейти ко входу <span class="button-arrow">→</span></a>
+        <a class="button button-primary button-full" routerLink="/login">Перейти ко входу</a>
       } @else {
-        <div class="auth-card-heading"><h2>Регистрация</h2><p>После отправки заявка поступит на глобальную проверку.</p></div>
+        <div class="auth-card-heading"><h2>Регистрация</h2></div>
         <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
           <div class="form-row">
             <label class="form-field">
@@ -100,11 +98,12 @@
             <input
               type="password"
               formControlName="password"
-              placeholder="Заглавная и строчная буквы, цифра; от 8 символов"
+              placeholder="От 8 символов"
               autocomplete="new-password"
               maxlength="128"
               [attr.aria-invalid]="showError('password')"
-              [attr.aria-describedby]="showError('password') ? 'register-password-error' : null">
+              [attr.aria-describedby]="showError('password') ? 'register-password-error' : 'register-password-hint'">
+            <small id="register-password-hint" class="muted-copy">Заглавная и строчная буквы, цифра.</small>
             <small id="register-password-error" class="field-error" [hidden]="!showError('password')">{{ fieldError('password') }}</small>
           </label>
           <label class="form-field">
@@ -126,7 +125,6 @@
           }
           <button class="button button-primary button-full" type="submit" [disabled]="loading()">
             <span>{{ loading() ? 'Отправляем…' : 'Отправить заявку' }}</span>
-            <span class="button-arrow">→</span>
           </button>
         </form>
       }

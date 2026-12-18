@@ -77,4 +77,8 @@ export class GroupListPage implements OnInit {
       },
     });
   }
+  getRandomAngle(): string {
+  const angle = (Math.random() * 8 - 5).toFixed(2);
+  return `${angle}deg`;
+}
 }

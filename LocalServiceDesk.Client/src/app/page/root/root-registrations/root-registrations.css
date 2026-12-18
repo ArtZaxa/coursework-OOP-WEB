@@ -11,16 +11,16 @@
 }
 .registrations-header h2 {
   margin: 0;
-  font-family: 'Segoe UI', Inter, sans-serif;
+  font-family: Arial, 'Segoe UI', sans-serif;
   font-size: 16px;
   font-weight: 800;
 }
 .pending-counter {
   padding: 6px 9px;
-  border-radius: 6px;
+  border-radius: 3px;
   color: #a9773d;
   background: #fff4e7;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 800;
 }
 .registration-row {
@@ -29,7 +29,7 @@
   align-items: center;
   gap: 12px;
   padding: 13px 20px;
-  border-bottom: 1px solid #f0f2f6;
+  border-bottom: 1px solid #efede3;
 }
 .registration-row:last-child {
   border-bottom: 0;
@@ -49,19 +49,19 @@
   font-size: 11px;
 }
 .registration-user small {
-  color: #8290a2;
-  font-size: 10px;
+  color: #67675d;
+  font-size: 12px;
 }
 .registration-user > span {
-  color: #a2acb9;
-  font-size: 8px;
+  color: #67675d;
+  font-size: 12px;
 }
 .pending-status {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   color: #b07d45;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 700;
 }
 .pending-status i {

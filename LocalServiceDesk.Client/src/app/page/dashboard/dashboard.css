@@ -1,51 +1,20 @@
 /* Стили сводных показателей и блоков главной страницы. */
 .metrics-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: 1.12fr .87fr 1fr 1.05fr;
   gap: 15px;
   margin-bottom: 28px;
 }
 .metric-card {
-  min-height: 108px;
+  min-height: 113px;
   padding: 17px 18px;
-  border: 1px solid var(--line);
-  border-radius: 13px;
-  background: #fff;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  background: #fbfaf5;
   box-shadow: var(--shadow);
 }
-.metric-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.metric-icon {
-  display: inline-flex;
-  width: 31px;
-  height: 31px;
-  align-items: center;
-  justify-content: center;
-  border-radius: 9px;
-  font-size: 16px;
-  font-weight: 700;
-}
-.metric-purple {
-  color: #6b70d9;
-  background: #f0efff;
-}
-.metric-blue {
-  color: #4f86d8;
-  background: #edf5ff;
-}
-.metric-orange {
-  color: #c78339;
-  background: #fff3e6;
-}
-.metric-green {
-  color: #259d77;
-  background: #e9f8f2;
-}
 .metric-caption {
-  color: #9aa5b4;
+  color: #67675d;
   font-size: 11px;
   font-weight: 700;
 }
@@ -53,8 +22,8 @@
   display: block;
   margin-top: 11px;
   color: var(--ink);
-  font-family: 'Segoe UI', Inter, sans-serif;
-  font-size: 27px;
+  font-family: Arial, 'Segoe UI', sans-serif;
+  font-size: 37px;
   font-weight: 800;
   line-height: 1;
 }
@@ -89,15 +58,15 @@
   min-width: 0;
   flex-direction: column;
   padding: 15px 16px 13px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: #fff;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  background: #fbfaf5;
   box-shadow: var(--shadow);
   transition: transform .18s, border-color .18s;
 }
 .group-preview-card:hover {
   transform: translateY(-2px);
-  border-color: #cdd3ff;
+  border-color: #a7b42b;
 }
 .group-preview-top {
   display: flex;
@@ -118,8 +87,8 @@
 .group-preview-card > p {
   overflow: hidden;
   margin: 6px 0 12px;
-  color: #8a96a6;
-  font-size: 10px;
+  color: #67675d;
+  font-size: 12px;
   line-height: 1.5;
   text-overflow: ellipsis;
 }
@@ -128,9 +97,9 @@
   justify-content: space-between;
   margin-top: auto;
   padding-top: 10px;
-  border-top: 1px solid #f0f2f6;
-  color: #6676df;
-  font-size: 10px;
+  border-top: 1px solid #efede3;
+  color: #505a23;
+  font-size: 12px;
   font-weight: 700;
 }
 .recent-list {
@@ -142,27 +111,14 @@
   align-items: center;
   gap: 12px;
   padding: 10px 15px;
-  border-bottom: 1px solid #f0f2f6;
+  border-bottom: 1px solid #efede3;
   transition: background .15s;
 }
 .recent-row:last-child {
   border-bottom: 0;
 }
 .recent-row:hover {
-  background: #fafbff;
-}
-.recent-ticket-mark {
-  display: inline-flex;
-  width: 28px;
-  height: 28px;
-  flex: 0 0 auto;
-  align-items: center;
-  justify-content: center;
-  border-radius: 8px;
-  color: #6d7ae0;
-  background: #eff1ff;
-  font-size: 10px;
-  font-weight: 800;
+  background: #edf4b5;
 }
 .recent-main {
   display: flex;
@@ -173,40 +129,33 @@
 }
 .recent-main strong {
   overflow: hidden;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .recent-main small {
-  color: #98a3b2;
-  font-size: 9px;
-}
-.recent-main small span {
-  padding: 0 3px;
+  color: #67675d;
+  font-size: 12px;
 }
 .recent-row time {
-  color: #9aa5b4;
-  font-size: 9px;
+  color: #67675d;
+  font-size: 12px;
   white-space: nowrap;
-}
-.row-arrow {
-  color: #9aa5b4;
-  font-size: 16px;
 }
 .side-stat-card {
   padding: 18px;
 }
 .side-stat-number {
-  color: #5e6de0;
-  font-family: 'Segoe UI', Inter, sans-serif;
+  color: #505a23;
+  font-family: Arial, 'Segoe UI', sans-serif;
   font-size: 32px;
   font-weight: 800;
 }
 .side-stat-card p {
   margin: 4px 0 14px;
-  color: #8995a6;
-  font-size: 10px;
+  color: #67675d;
+  font-size: 12px;
 }
 .count-bubble {
   display: inline-flex;
@@ -215,9 +164,9 @@
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  color: #6877dd;
-  background: #eff1ff;
-  font-size: 10px;
+  color: #505a23;
+  background: #edf4b5;
+  font-size: 12px;
   font-weight: 800;
 }
 .free-task-list {
@@ -228,7 +177,7 @@
   min-height: 56px;
   align-items: center;
   gap: 9px;
-  border-bottom: 1px solid #f0f2f6;
+  border-bottom: 1px solid #efede3;
 }
 .free-task-row:last-child {
   border-bottom: 0;
@@ -238,7 +187,7 @@
   height: 6px;
   flex: 0 0 auto;
   border-radius: 50%;
-  background: #8490ed;
+  background: #505a23;
 }
 .free-task-row > span:nth-child(2) {
   display: flex;
@@ -249,14 +198,55 @@
 }
 .free-task-row strong {
   overflow: hidden;
-  font-size: 10px;
+  font-size: 12px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .free-task-row small {
-  color: #98a3b2;
-  font-size: 9px;
+  color: #67675d;
+  font-size: 12px;
 }
-.free-task-row > span:last-child {
-  color: #a1aaba;
+
+/* Небольшие смещения только у крупных карточек; строки остаются ровными. */
+.metric-card:first-child {
+  background: var(--primary-soft);
+  border-color: var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.metric-card:nth-child(2),
+.metric-card:nth-child(4) {
+  transform: translateY(5px);
+}
+.dashboard-side-column {
+  padding-top: 14px;
+}
+.group-preview-card:nth-child(2n) {
+  margin-top: 6px;
+}
+.group-preview-card:nth-child(2n + 1) {
+  margin-bottom: 6px;
+}
+.side-stat-card {
+  border-left: 5px solid var(--primary);
+}
+@media (max-width: 1050px) {
+  .metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 820px) {
+  .dashboard-columns {
+    grid-template-columns: 1fr;
+  }
+  .dashboard-side-column {
+    padding-top: 0;
+  }
+}
+@media (max-width: 620px) {
+  .group-preview-grid {
+    grid-template-columns: 1fr;
+  }
+  .group-preview-card:nth-child(n) {
+    margin: 0;
+  }
 }

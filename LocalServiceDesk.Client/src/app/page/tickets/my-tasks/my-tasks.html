@@ -16,7 +16,7 @@
     </div>
     <div class="task-table-wrap">
       <table class="task-table">
-        <thead><tr><th>Задача</th><th>Группа</th><th>Приоритет</th><th>Статус</th><th>Создана</th><th></th></tr></thead>
+        <thead><tr><th>Задача</th><th>Группа</th><th>Приоритет</th><th>Статус</th><th>Создана</th><th>Действие</th></tr></thead>
         <tbody>
           @for (entry of tasks(); track entry.ticket.id) {
             <tr>
@@ -38,7 +38,7 @@
                 </span>
               </td>
               <td>{{ entry.ticket.createdAt | date:'dd.MM.yyyy' }}</td>
-              <td><a class="row-arrow" [routerLink]="['/dashboard/tickets', entry.ticket.id]">→</a></td>
+              <td><a class="row-arrow" [routerLink]="['/dashboard/tickets', entry.ticket.id]">Открыть</a></td>
             </tr>
           }
         </tbody>
@@ -47,9 +47,8 @@
   </section>
 } @else {
   <section class="panel empty-state">
-    <div class="empty-icon">✓</div>
     <h3>У вас пока нет назначенных задач</h3>
     <p>Откройте доску своей группы и возьмите свободную задачу в работу.</p>
-    <a class="button button-primary" routerLink="/dashboard/groups">Найти задачу <span>→</span></a>
+    <a class="button button-primary" routerLink="/dashboard/groups">Найти задачу</a>
   </section>
 }

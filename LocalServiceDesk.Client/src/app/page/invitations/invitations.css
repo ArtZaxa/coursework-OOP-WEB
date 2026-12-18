@@ -17,9 +17,9 @@
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  border-radius: 12px;
-  color: #6c79dc;
-  background: #eff1ff;
+  border-radius: 3px;
+  color: #505a23;
+  background: #edf4b5;
   font-size: 19px;
 }
 .invitation-content {
@@ -31,21 +31,21 @@
 }
 .invitation-content h2 {
   margin: 0;
-  font-family: 'Segoe UI', Inter, sans-serif;
+  font-family: Arial, 'Segoe UI', sans-serif;
   font-size: 15px;
   font-weight: 800;
 }
 .invitation-content p {
   margin: 5px 0;
-  color: #8290a2;
-  font-size: 10px;
+  color: #67675d;
+  font-size: 12px;
 }
 .invitation-content p strong {
-  color: #56647a;
+  color: #34352d;
 }
 .invitation-content > small {
-  color: #a0aab8;
-  font-size: 9px;
+  color: #67675d;
+  font-size: 12px;
 }
 .invitation-actions {
   display: flex;

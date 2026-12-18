@@ -7,20 +7,19 @@
     </a>
     <div class="sidebar-section-label">АДМИНИСТРИРОВАНИЕ</div>
     <nav class="side-nav">
-      <a routerLink="/root/registrations" routerLinkActive="active"><span class="nav-icon">◇</span>Верификация</a>
-      <a routerLink="/root/users" routerLinkActive="active"><span class="nav-icon">◎</span>Учётные записи</a>
-      <a routerLink="/root/settings" routerLinkActive="active"><span class="nav-icon">⚙</span>Настройки</a>
+      <a routerLink="/root/registrations" routerLinkActive="active">Верификация</a>
+      <a routerLink="/root/users" routerLinkActive="active">Учётные записи</a>
+      <a routerLink="/root/settings" routerLinkActive="active">Настройки</a>
     </nav>
     <div class="sidebar-bottom">
       <div class="user-mini">
         <span class="avatar root-avatar">{{ fullName() | initials }}</span>
         <span class="user-mini-copy"><strong>{{ fullName() }}</strong><small>{{ currentUser()?.email }}</small></span>
-        <button class="icon-button logout-button" type="button" title="Выйти" aria-label="Выйти" (click)="logout()">↗</button>
+        <button class="icon-button logout-button" type="button" title="Выйти" aria-label="Выйти" (click)="logout()">Выйти</button>
       </div>
     </div>
   </aside>
   <div class="main-shell">
-    <header class="topbar"><div class="topbar-right"><span class="topbar-avatar root-avatar">{{ fullName() | initials }}</span></div></header>
     <main class="page-content"><router-outlet /></main>
   </div>
 </div>

@@ -1,12 +1,11 @@
 <div class="page-heading">
-  <a class="back-link" [routerLink]="['/dashboard/groups', groupId, 'board']">← Назад к доске</a>
-  <span class="eyebrow">УПРАВЛЕНИЕ ГРУППОЙ</span>
+  <a class="back-link" [routerLink]="['/dashboard/groups', groupId, 'board']">Назад к доске</a>
   <h1>Участники</h1>
   <p>{{ group()?.name || 'Рабочая группа' }} · управление составом и ролями.</p>
 </div>
 <div class="members-toolbar">
   <div><strong>{{ members().length }}</strong> активных участников</div>
-  <a class="button button-primary" [routerLink]="['/dashboard/groups', groupId, 'invitations']">＋ Пригласить пользователя</a>
+  <a class="button button-primary" [routerLink]="['/dashboard/groups', groupId, 'invitations']">Пригласить пользователя</a>
 </div>
 @if (loading()) {
   <div class="skeleton-panel"></div>

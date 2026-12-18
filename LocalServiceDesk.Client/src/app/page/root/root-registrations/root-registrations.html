@@ -1,7 +1,7 @@
 <!-- Очередь заявок, ожидающих решения Root Administrator. -->
 <div class="page-heading page-heading-with-action">
   <h1>Верификация пользователей</h1>
-  <button class="button button-secondary" type="button" (click)="load()" [disabled]="loading()">↻ Обновить</button>
+  <button class="button button-secondary" type="button" (click)="load()" [disabled]="loading()">Обновить</button>
 </div>
 @if (loading()) {
   <div class="skeleton-panel"></div>
@@ -43,7 +43,6 @@
   </section>
 } @else {
   <section class="panel empty-state">
-    <div class="empty-icon success-empty">✓</div>
     <h3>Очередь пуста</h3>
   </section>
 }

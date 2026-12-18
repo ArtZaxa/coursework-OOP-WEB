@@ -1,19 +1,15 @@
 <!-- Заголовок группы и её доска с задачами по статусам. -->
 <div class="page-heading board-heading">
   <div>
-    <a class="back-link" routerLink="/dashboard/groups">← Все группы</a>
-    <span class="eyebrow">ДОСКА ГРУППЫ</span>
+    <a class="back-link" routerLink="/dashboard/groups">Все группы</a>
     <h1>{{ group()?.name || 'Рабочая доска' }}</h1>
-    <p>{{ group()?.description || 'Задачи и текущий статус работы команды.' }}</p>
+    @if (group()?.description) {
+      <p>{{ group()?.description }}</p>
+    }
   </div>
-  <a class="button button-primary" [routerLink]="['/dashboard/groups', groupId, 'tickets', 'new']">＋ Новая задача</a>
+  <a class="button button-primary" [routerLink]="['/dashboard/groups', groupId, 'tickets', 'new']">Новая задача</a>
 </div>
 <div class="board-toolbar">
-  <div class="board-legend">
-    <span><i class="legend-dot legend-open"></i>Открыта</span>
-    <span><i class="legend-dot legend-progress"></i>В работе</span>
-    <span><i class="legend-dot legend-blocked"></i>Заблокирована</span>
-  </div>
   <div class="board-count">{{ tickets().length }} {{ ticketWord(tickets().length) }}</div>
 </div>
 @if (loading()) {
@@ -59,7 +55,7 @@
               </a>
               @if (!ticket.assigneeId && ticket.status === 'Open') {
                 <button class="claim-button" type="button" [disabled]="claimingId() === ticket.id" (click)="claim(ticket, $event)">
-                  {{ claimingId() === ticket.id ? 'Назначаем…' : '＋ Взять в работу' }}
+                  {{ claimingId() === ticket.id ? 'Назначаем…' : 'Взять в работу' }}
                 </button>
               }
             </article>

@@ -1,17 +1,12 @@
 <div class="page-heading">
-  <a class="back-link" [routerLink]="['/dashboard/groups', groupId, 'board']">← Назад к доске</a>
-  <span class="eyebrow">НОВАЯ ЗАДАЧА</span>
+  <a class="back-link" [routerLink]="['/dashboard/groups', groupId, 'board']">Назад к доске</a>
   <h1>Создать задачу</h1>
-  <p>Опишите, что необходимо сделать, и задайте приоритет.</p>
 </div>
 <section class="panel form-panel ticket-form-panel">
   <div class="panel-heading">
     <div>
-      <span class="eyebrow">КАРТОЧКА ЗАДАЧИ</span>
       <h2>{{ group()?.name || 'Рабочая группа' }}</h2>
-      <p>Автор и дата создания будут назначены автоматически.</p>
     </div>
-    <span class="form-step-badge">01 / 01</span>
   </div>
   @if (loadingGroup()) {
     <div class="loading-line"></div>
@@ -61,7 +56,6 @@
         <a class="button button-secondary" [routerLink]="['/dashboard/groups', groupId, 'board']">Отмена</a>
         <button class="button button-primary" type="submit" [disabled]="saving()">
           {{ saving() ? 'Создаём…' : 'Создать задачу' }}
-          <span class="button-arrow">→</span>
         </button>
       </div>
     </form>

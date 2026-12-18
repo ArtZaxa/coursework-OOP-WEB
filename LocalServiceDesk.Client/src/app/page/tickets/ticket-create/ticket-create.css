@@ -4,15 +4,7 @@
   padding: 24px;
 }
 .ticket-form-panel {
-  margin: 0 auto;
-}
-.form-step-badge {
-  padding: 6px 9px;
-  border-radius: 7px;
-  color: #7d88d8;
-  background: #f0f1ff;
-  font-size: 9px;
-  font-weight: 800;
+  margin: 0;
 }
 .ticket-form-panel form {
   display: flex;
@@ -33,14 +25,14 @@
   gap: 9px;
   padding: 10px;
   border: 1px solid var(--line);
-  border-radius: 9px;
+  border-radius: 3px;
   cursor: pointer;
   transition: .18s;
 }
 .priority-choice:has(input:checked) {
-  border-color: #9da7f0;
-  background: #f8f8ff;
-  box-shadow: 0 0 0 2px rgba(89,105,232,.06);
+  border-color: #505a23;
+  background: #edf4b5;
+  box-shadow: var(--shadow);
 }
 .priority-choice input {
   position: absolute;
@@ -53,10 +45,10 @@
   height: 8px;
   flex: 0 0 auto;
   border-radius: 50%;
-  background: #9eacb4;
+  background: #67675d;
 }
 .priority-dot-medium {
-  background: #6f8bd0;
+  background: #597e9d;
 }
 .priority-dot-high {
   background: #d59b4e;
@@ -71,15 +63,24 @@
   gap: 4px;
 }
 .priority-choice strong {
-  font-size: 10px;
+  font-size: 12px;
 }
 .priority-choice small {
-  color: #9aa5b4;
-  font-size: 8px;
+  color: #67675d;
+  font-size: 12px;
 }
 .form-actions {
   display: flex;
   justify-content: flex-end;
   gap: 9px;
   margin-top: 5px;
+}
+
+@media (max-width: 720px) {
+  .priority-choice-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .form-actions {
+    flex-wrap: wrap;
+  }
 }

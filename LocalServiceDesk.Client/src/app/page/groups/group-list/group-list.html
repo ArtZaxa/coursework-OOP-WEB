@@ -1,14 +1,13 @@
 <div class="page-heading page-heading-with-action">
-  <div><span class="eyebrow">МОИ ГРУППЫ</span><h1>Мои группы</h1><p>Команды, к которым у вас есть доступ.</p></div>
+  <div><h1>Мои группы</h1></div>
   <button class="button button-primary" type="button" (click)="toggleCreate()">
-    <span>{{ showCreate() ? 'Закрыть форму' : '＋ Создать группу' }}</span>
+    <span>{{ showCreate() ? 'Закрыть форму' : 'Создать группу' }}</span>
   </button>
 </div>
 @if (showCreate()) {
   <section class="panel create-panel">
     <div class="panel-heading">
       <div>
-        <span class="eyebrow">НОВАЯ ГРУППА</span>
         <h2>Создать рабочую группу</h2>
         <p>Вы автоматически станете первым администратором группы.</p>
       </div>
@@ -36,7 +35,7 @@
     <button class="button button-secondary" type="button" (click)="load()">Повторить</button>
   </section>
 } @else if (groups().length) {
-  <div class="groups-grid">
+  <div class="groups-grid" [style.--angle]="getRandomAngle()">
     @for (group of groups(); track group.id) {
       <article class="group-card">
         <div class="group-card-top">
@@ -49,7 +48,7 @@
         <p>{{ group.description || 'Описание не добавлено.' }}</p>
         <div class="group-card-divider"></div>
         <div class="group-card-actions">
-          <a class="button button-primary button-small" [routerLink]="['/dashboard/groups', group.id, 'board']">Открыть доску <span>→</span></a>
+          <a class="button button-primary button-small" [routerLink]="['/dashboard/groups', group.id, 'board']">Открыть доску</a>
           @if (group.role === 'Administrator') {
             <a class="icon-button" [routerLink]="['/dashboard/groups', group.id, 'members']" title="Участники">♙</a>
           }
@@ -59,7 +58,6 @@
   </div>
 } @else {
   <section class="panel empty-state">
-    <div class="empty-icon">▦</div>
     <h3>Вы пока не состоите в группах</h3>
     <p>Создайте группу или примите приглашение от администратора.</p>
     <button class="button button-primary" type="button" (click)="toggleCreate()">Создать первую группу</button>

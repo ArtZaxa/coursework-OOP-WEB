@@ -13,19 +13,20 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 15px;
+  transform: rotate(var(--angle, 0deg));
 }
 .group-card {
   min-width: 0;
   padding: 19px;
   border: 1px solid var(--line);
-  border-radius: 14px;
-  background: #fff;
+  border-radius: 3px;
+  background: #fbfaf5;
   box-shadow: var(--shadow);
   transition: transform .18s, border-color .18s;
 }
 .group-card:hover {
   transform: translateY(-2px);
-  border-color: #cdd3ff;
+  border-color: #a7b42b;
 }
 .group-card-top {
   display: flex;
@@ -36,13 +37,13 @@
 .group-mark-large {
   width: 42px;
   height: 42px;
-  border-radius: 12px;
+  border-radius: 3px;
   font-size: 17px;
 }
 .group-card h2 {
   overflow: hidden;
   margin: 0;
-  font-family: 'Segoe UI', Inter, sans-serif;
+  font-family: Arial, 'Segoe UI', sans-serif;
   font-size: 16px;
   font-weight: 800;
   text-overflow: ellipsis;
@@ -51,17 +52,24 @@
 .group-card > p {
   min-height: 36px;
   margin: 8px 0 15px;
-  color: #8b97a8;
+  color: #67675d;
   font-size: 11px;
   line-height: 1.6;
 }
 .group-card-divider {
   height: 1px;
-  background: #eff1f5;
+  background: #efede3;
 }
 .group-card-actions {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding-top: 14px;
+}
+
+/* Папки групп слегка сдвинуты, сохраняя общую сетку. */
+@media (min-width: 821px) {
+  .group-card:nth-child(2n) {
+    transform: translateY(5px);
+  }
 }

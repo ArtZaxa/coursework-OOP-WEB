@@ -27,7 +27,7 @@
 }
 .ticket-detail-title {
   margin: 17px 0 8px;
-  font-family: 'Segoe UI', Inter, sans-serif;
+  font-family: Arial, 'Segoe UI', sans-serif;
   font-size: 21px;
   font-weight: 800;
   letter-spacing: -.035em;
@@ -35,7 +35,7 @@
 }
 .ticket-description {
   margin: 0;
-  color: #738096;
+  color: #67675d;
   font-size: 12px;
   line-height: 1.75;
   white-space: pre-wrap;
@@ -46,7 +46,7 @@
   gap: 15px;
   margin-top: 22px;
   padding-top: 17px;
-  border-top: 1px solid #eff1f5;
+  border-top: 1px solid #efede3;
 }
 .ticket-detail-meta > div {
   display: flex;
@@ -54,12 +54,12 @@
   gap: 5px;
 }
 .ticket-detail-meta span {
-  color: #9aa5b4;
-  font-size: 9px;
+  color: #67675d;
+  font-size: 12px;
 }
 .ticket-detail-meta strong {
-  color: #536176;
-  font-size: 10px;
+  color: #34352d;
+  font-size: 12px;
 }
 .claim-detail-button {
   margin-top: 18px;
@@ -71,11 +71,11 @@
   align-items: center;
   justify-content: center;
   margin-left: 5px;
-  border-radius: 6px;
-  color: #7d88d8;
-  background: #f0f1ff;
+  border-radius: 3px;
+  color: #505a23;
+  background: #edf4b5;
   font-family: 'Segoe UI', sans-serif;
-  font-size: 10px;
+  font-size: 12px;
   vertical-align: 2px;
 }
 .comment-list {
@@ -96,9 +96,9 @@
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  color: #6372d7;
-  background: #eef0ff;
-  font-size: 10px;
+  color: #505a23;
+  background: #edf4b5;
+  font-size: 12px;
   font-weight: 800;
 }
 .comment-content {
@@ -112,15 +112,15 @@
   gap: 10px;
 }
 .comment-meta strong {
-  font-size: 10px;
+  font-size: 12px;
 }
 .comment-meta time {
-  color: #a0aab8;
-  font-size: 9px;
+  color: #67675d;
+  font-size: 12px;
 }
 .comment-content p {
   margin: 6px 0 0;
-  color: #738096;
+  color: #67675d;
   font-size: 11px;
   line-height: 1.65;
   white-space: pre-wrap;
@@ -128,7 +128,7 @@
 .comment-form {
   margin-top: 19px;
   padding-top: 17px;
-  border-top: 1px solid #eff1f5;
+  border-top: 1px solid #efede3;
 }
 .comment-form textarea {
   min-height: 78px;
@@ -136,24 +136,24 @@
 .comment-form-footer {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 10px;
   margin-top: 9px;
 }
 .comment-form-footer small {
-  color: #a0aab8;
-  font-size: 9px;
+  color: #67675d;
+  font-size: 12px;
 }
 .workflow-panel h3, .history-panel h3 {
   margin: 0 0 7px;
-  font-family: 'Segoe UI', Inter, sans-serif;
+  font-family: Arial, 'Segoe UI', sans-serif;
   font-size: 15px;
   font-weight: 800;
 }
 .workflow-panel > p {
   margin: 0 0 14px;
-  color: #929eae;
-  font-size: 10px;
+  color: #67675d;
+  font-size: 12px;
   line-height: 1.6;
 }
 .workflow-actions {
@@ -168,17 +168,17 @@
   justify-content: space-between;
   padding: 0 11px;
   border: 1px solid var(--line);
-  border-radius: 8px;
-  color: #647187;
-  background: #fff;
-  font-size: 10px;
+  border-radius: 3px;
+  color: #34352d;
+  background: #fbfaf5;
+  font-size: 12px;
   font-weight: 700;
   text-align: left;
 }
 .workflow-button:hover:not(:disabled) {
-  color: var(--primary);
-  border-color: #cdd3ff;
-  background: #fafaff;
+  color: var(--ink);
+  border-color: #a7b42b;
+  background: #edf4b5;
 }
 .history-list {
   display: flex;
@@ -196,24 +196,24 @@
   flex: 0 0 auto;
   margin-top: 4px;
   border-radius: 50%;
-  background: #8b96e8;
-  box-shadow: 0 0 0 4px #f0f1ff;
+  background: #505a23;
+  box-shadow: 0 0 0 4px #edf4b5;
 }
 .history-item > div {
   min-width: 0;
 }
 .history-item strong {
   display: block;
-  font-size: 10px;
+  font-size: 12px;
 }
 .history-item p {
   margin: 4px 0;
-  color: #8390a2;
-  font-size: 9px;
+  color: #67675d;
+  font-size: 12px;
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
 .history-item small {
-  color: #a2acb9;
-  font-size: 8px;
+  color: #67675d;
+  font-size: 12px;
 }

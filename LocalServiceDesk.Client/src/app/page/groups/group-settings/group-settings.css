@@ -13,20 +13,20 @@
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  border-radius: 15px;
-  color: #6675dc;
-  background: #eef0ff;
-  font-family: 'Segoe UI', Inter, sans-serif;
+  border-radius: 3px;
+  color: #505a23;
+  background: #edf4b5;
+  font-family: Arial, 'Segoe UI', sans-serif;
   font-size: 22px;
   font-weight: 800;
 }
 .settings-summary h2 {
   margin: 0;
-  font-family: 'Segoe UI', Inter, sans-serif;
+  font-family: Arial, 'Segoe UI', sans-serif;
   font-size: 17px;
 }
 .settings-summary p {
   margin: 6px 0 10px;
-  color: #8793a4;
+  color: #67675d;
   font-size: 11px;
 }

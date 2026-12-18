@@ -13,7 +13,6 @@
   <div class="skeleton-panel"></div>
 } @else if (errorMessage()) {
   <section class="panel error-panel">
-    <div class="empty-icon">!</div>
     <h3>Не удалось загрузить обзор</h3>
     <p>{{ errorMessage() }}</p>
     <button class="button button-secondary" type="button" (click)="load()">Повторить</button>
@@ -21,31 +20,19 @@
 } @else if (overview(); as data) {
   <section class="metrics-grid">
     <article class="metric-card">
-      <div class="metric-top">
-        <span class="metric-icon metric-purple">▦</span>
-        <span class="metric-caption">Все группы</span>
-      </div>
+      <span class="metric-caption">Все группы</span>
       <strong>{{ data.groups.length }}</strong>
     </article>
     <article class="metric-card">
-      <div class="metric-top">
-        <span class="metric-icon metric-blue">◷</span>
-        <span class="metric-caption">Открытые</span>
-      </div>
+      <span class="metric-caption">Открытые</span>
       <strong>{{ data.openCount }}</strong>
     </article>
     <article class="metric-card">
-      <div class="metric-top">
-        <span class="metric-icon metric-orange">↗</span>
-        <span class="metric-caption">В работе</span>
-      </div>
+      <span class="metric-caption">В работе</span>
       <strong>{{ data.inProgressCount }}</strong>
     </article>
     <article class="metric-card">
-      <div class="metric-top">
-        <span class="metric-icon metric-green">✓</span>
-        <span class="metric-caption">Выполнено</span>
-      </div>
+      <span class="metric-caption">Выполнено</span>
       <strong>{{ data.doneCount }}</strong>
     </article>
   </section>
@@ -53,7 +40,7 @@
     <div class="dashboard-main-column">
       <div class="section-heading">
         <h2>Ваши группы</h2>
-        <a class="text-link" routerLink="/dashboard/groups">Все группы <span>→</span></a>
+        <a class="text-link" routerLink="/dashboard/groups">Все группы</a>
       </div>
       @if (data.groups.length) {
         <div class="group-preview-grid">
@@ -71,14 +58,12 @@
               }
               <div class="group-preview-footer">
                 <span>Открыть доску</span>
-                <span>↗</span>
               </div>
             </a>
           }
         </div>
       } @else {
         <div class="panel empty-state">
-          <div class="empty-icon">▦</div>
           <h3>Пока нет рабочих групп</h3>
           <a class="button button-primary" routerLink="/dashboard/groups">Перейти к группам</a>
         </div>
@@ -90,7 +75,6 @@
         <div class="panel recent-list">
           @for (entry of data.recentTickets; track entry.ticket.id) {
             <a class="recent-row" [routerLink]="['/dashboard/tickets', entry.ticket.id]">
-              <span class="recent-ticket-mark">T</span>
               <span class="recent-main">
                 <strong>{{ entry.ticket.title }}</strong>
                 <small>{{ entry.ticket.ticketNumber }} <span>·</span> {{ entry.groupName }}</small>
@@ -102,7 +86,6 @@
                 {{ entry.ticket.status | statusLabel }}
               </span>
               <time>{{ entry.ticket.createdAt | date:'dd.MM.yyyy' }}</time>
-              <span class="row-arrow">→</span>
             </a>
           }
         </div>
@@ -117,7 +100,7 @@
       <div class="panel side-stat-card">
         <div class="side-stat-number">{{ data.myTasks.length }}</div>
         <p>Задач назначено на вас</p>
-        <a class="text-link" routerLink="/dashboard/my-tasks">Открыть список <span>→</span></a>
+        <a class="text-link" routerLink="/dashboard/my-tasks">Открыть список</a>
       </div>
       <div class="section-heading section-heading-spaced">
         <h2>Свободные задачи</h2>
@@ -132,7 +115,6 @@
                 <strong>{{ entry.ticket.title }}</strong>
                 <small>{{ entry.groupName }} · {{ entry.ticket.ticketNumber }}</small>
               </span>
-              <span>→</span>
             </a>
           }
         } @else {
