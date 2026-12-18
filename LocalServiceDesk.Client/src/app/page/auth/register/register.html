@@ -1,0 +1,136 @@
+<!-- Регистрационная форма доступна только при включённой публичной регистрации. -->
+<main class="auth-page auth-page-register">
+  <section class="auth-aside">
+    <a class="brand auth-brand" routerLink="/login">
+      <span class="brand-mark">L</span>
+      <span class="brand-copy"><strong>local desk</strong><small>УПРАВЛЕНИЕ ЗАДАЧАМИ</small></span>
+    </a>
+    <div class="auth-aside-content">
+      <h1>Создайте<br><em>аккаунт.</em></h1>
+      <p>После регистрации заявка поступит на проверку. Доступ к рабочим группам открывается после одобрения.</p>
+      <div class="auth-step-card">
+        <span class="step-number">01</span>
+        <div><strong>Регистрация</strong><small>Заполните данные и отправьте заявку</small></div>
+      </div>
+      <div class="auth-step-card">
+        <span class="step-number">02</span>
+        <div><strong>Проверка</strong><small>Root Administrator рассмотрит заявку</small></div>
+      </div>
+      <div class="auth-step-card">
+        <span class="step-number">03</span>
+        <div><strong>Начало работы</strong><small>После одобрения войдите в систему</small></div>
+      </div>
+    </div>
+  </section>
+  <section class="auth-main">
+    <div class="auth-card auth-card-wide">
+      @if (success()) {
+        <div class="register-success">
+          <div class="success-icon">✓</div>
+          <span class="auth-kicker">Заявка отправлена</span>
+          <h2>Регистрация завершена</h2>
+          <p>Учётная запись создана и ожидает проверки Root Administrator. До одобрения вход в рабочую область недоступен.</p>
+          <a class="button button-primary button-full" routerLink="/login">Перейти ко входу <span class="button-arrow">→</span></a>
+        </div>
+      } @else if (statusLoading()) {
+        <div class="auth-card-heading">
+          <span class="auth-kicker">Проверка регистрации</span>
+          <h2>Регистрация</h2>
+          <p>Проверяем, открыта ли регистрация в системе…</p>
+        </div>
+        <div class="loading-line"></div>
+      } @else if (errorMessage() && !registrationEnabled()) {
+        <div class="auth-card-heading">
+          <span class="auth-kicker">Ошибка подключения</span>
+          <h2>Не удалось проверить регистрацию</h2>
+          <p>{{ errorMessage() }}</p>
+        </div>
+        <a class="button button-primary button-full" routerLink="/login">Вернуться ко входу</a>
+      } @else if (!registrationEnabled()) {
+        <div class="auth-card-heading">
+          <span class="auth-kicker">Регистрация закрыта</span>
+          <h2>Сейчас нельзя создать аккаунт</h2>
+          <p>Публичная регистрация отключена Root Administrator. Если учётная запись уже подтверждена, перейдите ко входу.</p>
+        </div>
+        <a class="button button-primary button-full" routerLink="/login">Перейти ко входу <span class="button-arrow">→</span></a>
+      } @else {
+        <div class="auth-card-heading"><h2>Регистрация</h2><p>После отправки заявка поступит на глобальную проверку.</p></div>
+        <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+          <div class="form-row">
+            <label class="form-field">
+              <span>Имя</span>
+              <input
+                type="text"
+                formControlName="firstName"
+                placeholder="Алексей"
+                autocomplete="given-name"
+                maxlength="80"
+                [attr.aria-invalid]="showError('firstName')"
+                [attr.aria-describedby]="showError('firstName') ? 'register-firstName-error' : null">
+              <small id="register-firstName-error" class="field-error" [hidden]="!showError('firstName')">{{ fieldError('firstName') }}</small>
+            </label>
+            <label class="form-field">
+              <span>Фамилия</span>
+              <input
+                type="text"
+                formControlName="lastName"
+                placeholder="Иванов"
+                autocomplete="family-name"
+                maxlength="80"
+                [attr.aria-invalid]="showError('lastName')"
+                [attr.aria-describedby]="showError('lastName') ? 'register-lastName-error' : null">
+              <small id="register-lastName-error" class="field-error" [hidden]="!showError('lastName')">{{ fieldError('lastName') }}</small>
+            </label>
+          </div>
+          <label class="form-field">
+            <span>Email</span>
+            <input
+              type="email"
+              formControlName="email"
+              (blur)="trimEmail()"
+              placeholder="name@company.ru"
+              autocomplete="email"
+              maxlength="254"
+              [attr.aria-invalid]="showError('email')"
+              [attr.aria-describedby]="showError('email') ? 'register-email-error' : null">
+            <small id="register-email-error" class="field-error" [hidden]="!showError('email')">{{ fieldError('email') }}</small>
+          </label>
+          <label class="form-field">
+            <span>Пароль</span>
+            <input
+              type="password"
+              formControlName="password"
+              placeholder="Заглавная и строчная буквы, цифра; от 8 символов"
+              autocomplete="new-password"
+              maxlength="128"
+              [attr.aria-invalid]="showError('password')"
+              [attr.aria-describedby]="showError('password') ? 'register-password-error' : null">
+            <small id="register-password-error" class="field-error" [hidden]="!showError('password')">{{ fieldError('password') }}</small>
+          </label>
+          <label class="form-field">
+            <span>Повторите пароль</span>
+            <input
+              type="password"
+              formControlName="confirmPassword"
+              placeholder="Повторите пароль"
+              autocomplete="new-password"
+              maxlength="128"
+              [attr.aria-invalid]="showError('confirmPassword')"
+              [attr.aria-describedby]="showError('confirmPassword') ? 'register-confirmPassword-error' : null">
+            <small id="register-confirmPassword-error" class="field-error" [hidden]="!showError('confirmPassword')">
+              {{ fieldError('confirmPassword') }}
+            </small>
+          </label>
+          @if (errorMessage()) {
+            <div class="form-alert form-alert-error" role="alert">{{ errorMessage() }}</div>
+          }
+          <button class="button button-primary button-full" type="submit" [disabled]="loading()">
+            <span>{{ loading() ? 'Отправляем…' : 'Отправить заявку' }}</span>
+            <span class="button-arrow">→</span>
+          </button>
+        </form>
+      }
+      <div class="auth-switch">Уже есть учётная запись? <a routerLink="/login">Войти</a></div>
+    </div>
+  </section>
+</main>

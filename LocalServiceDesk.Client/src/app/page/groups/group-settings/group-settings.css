@@ -1,0 +1,32 @@
+.settings-summary {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  max-width: 700px;
+  margin-bottom: 16px;
+  padding: 20px;
+}
+.settings-group-mark {
+  display: flex;
+  width: 55px;
+  height: 55px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border-radius: 15px;
+  color: #6675dc;
+  background: #eef0ff;
+  font-family: 'Segoe UI', Inter, sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+}
+.settings-summary h2 {
+  margin: 0;
+  font-family: 'Segoe UI', Inter, sans-serif;
+  font-size: 17px;
+}
+.settings-summary p {
+  margin: 6px 0 10px;
+  color: #8793a4;
+  font-size: 11px;
+}

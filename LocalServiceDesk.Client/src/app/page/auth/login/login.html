@@ -1,0 +1,60 @@
+<!-- Левая часть содержит краткое описание процесса, правая — форму входа. -->
+<main class="auth-page">
+  <section class="auth-aside">
+    <a class="brand auth-brand" routerLink="/login">
+      <span class="brand-mark">L</span>
+      <span class="brand-copy"><strong>local desk</strong><small>УПРАВЛЕНИЕ ЗАДАЧАМИ</small></span>
+    </a>
+    <div class="auth-aside-content">
+      <h1>Задачи команды<br><em>под контролем.</em></h1>
+      <p>Создавайте группы, распределяйте задачи и отслеживайте их выполнение.</p>
+      <div class="auth-feature-list">
+        <div><span>01</span><p><strong>Рабочие группы</strong><small>Независимые команды и роли</small></p></div>
+        <div><span>02</span><p><strong>Задачи и статусы</strong><small>Общий список и Kanban-доски</small></p></div>
+        <div><span>03</span><p><strong>История изменений</strong><small>Комментарии и ход выполнения</small></p></div>
+      </div>
+    </div>
+  </section>
+  <section class="auth-main">
+    <div class="auth-card">
+      <div class="auth-card-heading"><h2>Войти в систему</h2><p>Введите данные своей учётной записи.</p></div>
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <label class="form-field">
+          <span>Email</span>
+          <input
+            type="email"
+            formControlName="email"
+            (blur)="trimEmail()"
+            placeholder="name@company.ru"
+            autocomplete="username"
+            maxlength="254"
+            [attr.aria-invalid]="showError('email')"
+            [attr.aria-describedby]="showError('email') ? 'login-email-error' : null"
+            >
+          <small id="login-email-error" class="field-error" [hidden]="!showError('email')">{{ fieldError('email') }}</small>
+        </label>
+        <label class="form-field">
+          <span>Пароль</span>
+          <input
+            type="password"
+            formControlName="password"
+            placeholder="Введите пароль"
+            autocomplete="current-password"
+            maxlength="128"
+            [attr.aria-invalid]="showError('password')"
+            [attr.aria-describedby]="showError('password') ? 'login-password-error' : null"
+            >
+          <small id="login-password-error" class="field-error" [hidden]="!showError('password')">{{ fieldError('password') }}</small>
+        </label>
+        @if (errorMessage()) {
+          <div class="form-alert form-alert-error" role="alert">{{ errorMessage() }}</div>
+        }
+        <button class="button button-primary button-full" type="submit" [disabled]="loading()">
+          <span>{{ loading() ? 'Входим…' : 'Войти' }}</span>
+          <span class="button-arrow">→</span>
+        </button>
+      </form>
+      <div class="auth-switch">Нет учётной записи? <a routerLink="/register">Зарегистрироваться</a></div>
+    </div>
+  </section>
+</main>

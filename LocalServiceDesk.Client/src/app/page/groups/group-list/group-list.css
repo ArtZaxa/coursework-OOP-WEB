@@ -1,0 +1,67 @@
+/* Groups */
+.create-panel {
+  margin-bottom: 22px;
+  padding: 22px;
+}
+.create-group-form {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr auto;
+  align-items: end;
+  gap: 14px;
+}
+.groups-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+.group-card {
+  min-width: 0;
+  padding: 19px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: var(--shadow);
+  transition: transform .18s, border-color .18s;
+}
+.group-card:hover {
+  transform: translateY(-2px);
+  border-color: #cdd3ff;
+}
+.group-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.group-mark-large {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  font-size: 17px;
+}
+.group-card h2 {
+  overflow: hidden;
+  margin: 0;
+  font-family: 'Segoe UI', Inter, sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.group-card > p {
+  min-height: 36px;
+  margin: 8px 0 15px;
+  color: #8b97a8;
+  font-size: 11px;
+  line-height: 1.6;
+}
+.group-card-divider {
+  height: 1px;
+  background: #eff1f5;
+}
+.group-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 14px;
+}

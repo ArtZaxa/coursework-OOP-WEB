@@ -1,0 +1,23 @@
+<section class="toast-stack" aria-live="polite" aria-atomic="true">
+  @for (toast of toasts(); track toast.id) {
+    <article
+      class="toast"
+      [class.toast-success]="toast.kind === 'success'"
+      [class.toast-error]="toast.kind === 'error'"
+      [class.toast-info]="toast.kind === 'info'"
+      >
+      <span class="toast-symbol">
+        {{ toast.kind === 'success' ? '✓' : toast.kind === 'error' ? '!' : 'i' }}
+      </span>
+      <div class="toast-copy"><strong>{{ toast.title }}</strong><p>{{ toast.message }}</p></div>
+      <button
+        class="toast-close"
+        type="button"
+        aria-label="Закрыть"
+        (click)="dismiss.emit(toast.id)"
+        >
+        ×
+      </button>
+    </article>
+  }
+</section>

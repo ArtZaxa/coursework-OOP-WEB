@@ -1,0 +1,182 @@
+name: local-service-desk
+
+services:
+  # ---------------------------------------------------------------------------
+  # ОСНОВНАЯ POSTGRESQL
+  # Хранит реальные данные приложения. API подключается отдельной ролью,
+  # а порт на хосте доступен только с localhost для pgAdmin на Linux.
+  # ---------------------------------------------------------------------------
+  db:
+    build:
+      context: ./deploy/postgres
+      dockerfile: Dockerfile
+    image: local-service-desk-postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-local_service_desk}
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_ADMIN_PASSWORD:?Set POSTGRES_ADMIN_PASSWORD in .env}
+      APP_DB_USER: ${APP_DB_USER:-local_service_desk_app}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?Set APP_DB_PASSWORD in .env}
+    volumes:
+      # Для PostgreSQL 18 том подключается к /var/lib/postgresql.
+      - postgres_data:/var/lib/postgresql
+    ports:
+      # Доступ с хоста нужен для локального pgAdmin; наружу в LAN порт не публикуется.
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -p 5432 -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    networks:
+      - desk-network
+
+  # ---------------------------------------------------------------------------
+  # ОТДЕЛЬНАЯ POSTGRESQL ДЛЯ ИНТЕГРАЦИОННЫХ ТЕСТОВ
+  # Использует собственный volume, базу, администратора и роль тестов.
+  # Test Runner не подключается к основной БД и не может изменить её данные.
+  # ---------------------------------------------------------------------------
+  test-db:
+    build:
+      context: ./deploy/postgres
+      dockerfile: Dockerfile
+    image: local-service-desk-postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${TEST_POSTGRES_DB:-local_service_desk_test}
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${TEST_POSTGRES_ADMIN_PASSWORD:?Set TEST_POSTGRES_ADMIN_PASSWORD in .env}
+      APP_DB_USER: ${TEST_DB_USER:-local_service_desk_test_app}
+      APP_DB_PASSWORD: ${TEST_DB_PASSWORD:?Set TEST_DB_PASSWORD in .env}
+    volumes:
+      - test_postgres_data:/var/lib/postgresql
+    ports:
+      # Отдельный порт для запуска dotnet test с хостовой Linux-системы.
+      - "127.0.0.1:${TEST_POSTGRES_PORT:-5434}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -p 5432 -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    networks:
+      - test-network
+
+  # ---------------------------------------------------------------------------
+  # PGADMIN 4
+  # Веб-интерфейс доступен на localhost:5050. Список двух серверов PostgreSQL
+  # импортируется при первом запуске из deploy/pgadmin/servers.json.
+  # ---------------------------------------------------------------------------
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL:?Set PGADMIN_DEFAULT_EMAIL in .env}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD:?Set PGADMIN_DEFAULT_PASSWORD in .env}
+      PGADMIN_SERVER_JSON_FILE: /pgadmin4/servers.json
+      PGADMIN_LISTEN_ADDRESS: 0.0.0.0
+      PGADMIN_CONFIG_SERVER_MODE: "True"
+      # Почтовые уведомления и восстановление пароля через email в локальной сборке не используются.
+      PGADMIN_DISABLE_POSTFIX: "1"
+      PGADMIN_CONFIG_MAIL_SERVER: "None"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+      - ./deploy/pgadmin/servers.json:/pgadmin4/servers.json:ro
+    ports:
+      - "127.0.0.1:${PGADMIN_PORT:-5050}:80"
+    depends_on:
+      db:
+        condition: service_healthy
+      test-db:
+        condition: service_healthy
+    networks:
+      - desk-network
+      - test-network
+
+  # ---------------------------------------------------------------------------
+  # ASP.NET CORE API
+  # Подключается только к основной БД и применяет её миграции при старте.
+  # ---------------------------------------------------------------------------
+  api:
+    build:
+      context: ./LocalServiceDesk.Api
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__DefaultConnection: "Host=db;Port=5432;Database=${POSTGRES_DB:-local_service_desk};Username=${APP_DB_USER:-local_service_desk_app};Password=${APP_DB_PASSWORD:?Set APP_DB_PASSWORD in .env}"
+      Database__ApplyMigrationsOnStartup: "true"
+      ReverseProxy__KnownProxy: 172.30.0.10
+      DataProtection__KeysPath: /var/aspnet-keys
+    volumes:
+      # Ключи Data Protection нужны для сохранения cookie-сессий после обновления контейнера.
+      - api_keys:/var/aspnet-keys
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O - http://127.0.0.1:8080/api/health/db >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 40s
+    networks:
+      - desk-network
+
+  # ---------------------------------------------------------------------------
+  # ANGULAR + NGINX
+  # Единственный публичный HTTP-вход приложения. PostgreSQL и API напрямую
+  # из локальной сети не доступны; для pgAdmin используются loopback-порты.
+  # ---------------------------------------------------------------------------
+  web:
+    build:
+      context: .
+      dockerfile: deploy/client.Dockerfile
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    networks:
+      desk-network:
+        ipv4_address: 172.30.0.10
+
+  # ---------------------------------------------------------------------------
+  # TEST RUNNER
+  # Запускается только по явному запросу через профиль --profile test.
+  # Его сеть содержит только test-db; основная БД недоступна из контейнера.
+  # ---------------------------------------------------------------------------
+  test-runner:
+    build:
+      context: .
+      dockerfile: deploy/tests.Dockerfile
+    profiles:
+      - test
+    environment:
+      ASPNETCORE_ENVIRONMENT: Testing
+      ConnectionStrings__TestConnection: "Host=test-db;Port=5432;Database=${TEST_POSTGRES_DB:-local_service_desk_test};Username=${TEST_DB_USER:-local_service_desk_test_app};Password=${TEST_DB_PASSWORD:?Set TEST_DB_PASSWORD in .env}"
+    depends_on:
+      test-db:
+        condition: service_healthy
+    networks:
+      - test-network
+
+volumes:
+  postgres_data:
+  test_postgres_data:
+  pgadmin_data:
+  api_keys:
+
+networks:
+  desk-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
+  test-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.31.0.0/24

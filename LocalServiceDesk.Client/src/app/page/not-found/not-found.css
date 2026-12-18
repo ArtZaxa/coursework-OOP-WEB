@@ -1,0 +1,32 @@
+.not-found-page {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  text-align: center;
+}
+.not-found-mark {
+  color: #e7eaff;
+  font-family: 'Segoe UI', Inter, sans-serif;
+  font-size: clamp(80px, 17vw, 160px);
+  font-weight: 800;
+  letter-spacing: -.08em;
+  line-height: .9;
+}
+.not-found-page .eyebrow {
+  margin-top: 26px;
+}
+.not-found-page h1 {
+  margin: 0;
+  font-family: 'Segoe UI', Inter, sans-serif;
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -.04em;
+}
+.not-found-page p {
+  margin: 10px 0 20px;
+  color: var(--muted);
+  font-size: 12px;
+}

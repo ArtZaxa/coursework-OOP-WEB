@@ -1,0 +1,54 @@
+/* Invitations and members */
+.invitation-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.invitation-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px;
+}
+.invitation-icon {
+  display: flex;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  color: #6c79dc;
+  background: #eff1ff;
+  font-size: 19px;
+}
+.invitation-content {
+  min-width: 0;
+  flex: 1;
+}
+.invitation-content .eyebrow {
+  margin-bottom: 4px;
+}
+.invitation-content h2 {
+  margin: 0;
+  font-family: 'Segoe UI', Inter, sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+}
+.invitation-content p {
+  margin: 5px 0;
+  color: #8290a2;
+  font-size: 10px;
+}
+.invitation-content p strong {
+  color: #56647a;
+}
+.invitation-content > small {
+  color: #a0aab8;
+  font-size: 9px;
+}
+.invitation-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}

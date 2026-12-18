@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="LocalServiceDesk.Api/LocalServiceDesk.Api.csproj" />
+  <Project Path="LocalServiceDesk.IntegrationTests/LocalServiceDesk.IntegrationTests.csproj" />
+</Solution>

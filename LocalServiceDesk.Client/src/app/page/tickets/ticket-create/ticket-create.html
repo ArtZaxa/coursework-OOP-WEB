@@ -1,0 +1,73 @@
+<div class="page-heading">
+  <a class="back-link" [routerLink]="['/dashboard/groups', groupId, 'board']">← Назад к доске</a>
+  <span class="eyebrow">НОВАЯ ЗАДАЧА</span>
+  <h1>Создать задачу</h1>
+  <p>Опишите, что необходимо сделать, и задайте приоритет.</p>
+</div>
+<section class="panel form-panel ticket-form-panel">
+  <div class="panel-heading">
+    <div>
+      <span class="eyebrow">КАРТОЧКА ЗАДАЧИ</span>
+      <h2>{{ group()?.name || 'Рабочая группа' }}</h2>
+      <p>Автор и дата создания будут назначены автоматически.</p>
+    </div>
+    <span class="form-step-badge">01 / 01</span>
+  </div>
+  @if (loadingGroup()) {
+    <div class="loading-line"></div>
+  } @else if (group()) {
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <label class="form-field">
+        <span>Название задачи</span>
+        <input formControlName="title" placeholder="Например, Настроить сетевой принтер">
+        <small class="field-error" [hidden]="!form.controls.title.touched || form.controls.title.valid">
+          Укажите название задачи (до 160 символов).
+        </small>
+      </label>
+      <label class="form-field">
+        <span>Описание</span>
+        <textarea rows="6" formControlName="description" placeholder="Опишите проблему, ожидаемый результат и важные детали…"></textarea>
+        <small class="field-error" [hidden]="!form.controls.description.touched || form.controls.description.valid">Добавьте описание задачи.</small>
+      </label>
+      <div class="form-field">
+        <span>Приоритет</span>
+        <div class="priority-choice-grid">
+          <label class="priority-choice">
+            <input type="radio" formControlName="priority" [value]="TicketPriority.Low">
+            <span class="priority-choice-dot priority-dot-low"></span>
+            <span><strong>Низкий</strong><small>Можно выполнить позже</small></span>
+          </label>
+          <label class="priority-choice">
+            <input type="radio" formControlName="priority" [value]="TicketPriority.Medium">
+            <span class="priority-choice-dot priority-dot-medium"></span>
+            <span><strong>Средний</strong><small>Обычная важность</small></span>
+          </label>
+          <label class="priority-choice">
+            <input type="radio" formControlName="priority" [value]="TicketPriority.High">
+            <span class="priority-choice-dot priority-dot-high"></span>
+            <span><strong>Высокий</strong><small>Требует внимания</small></span>
+          </label>
+          <label class="priority-choice">
+            <input type="radio" formControlName="priority" [value]="TicketPriority.Critical">
+            <span class="priority-choice-dot priority-dot-critical"></span>
+            <span><strong>Критический</strong><small>Нужно решить срочно</small></span>
+          </label>
+        </div>
+      </div>
+      @if (errorMessage()) {
+        <div class="form-alert form-alert-error">{{ errorMessage() }}</div>
+      }
+      <div class="form-actions">
+        <a class="button button-secondary" [routerLink]="['/dashboard/groups', groupId, 'board']">Отмена</a>
+        <button class="button button-primary" type="submit" [disabled]="saving()">
+          {{ saving() ? 'Создаём…' : 'Создать задачу' }}
+          <span class="button-arrow">→</span>
+        </button>
+      </div>
+    </form>
+  } @else if (errorMessage()) {
+    <div class="form-alert form-alert-error">{{ errorMessage() }}</div>
+  } @else {
+    <div class="empty-inline">Группа не найдена или у вас больше нет доступа к ней.</div>
+  }
+</section>

@@ -1,0 +1,119 @@
+<!-- Карточка задачи, комментарии и история её изменений. -->
+<div class="page-heading">
+  <a class="back-link" routerLink="/dashboard/groups">← К рабочим группам</a>
+  <span class="eyebrow">КАРТОЧКА ЗАДАЧИ</span>
+  <h1>{{ ticket()?.ticketNumber || 'Задача' }}</h1>
+  <p>Подробности, обсуждение и история изменений.</p>
+</div>
+@if (loading()) {
+  <div class="skeleton-panel"></div>
+} @else if (errorMessage()) {
+  <section class="panel error-panel">
+    <h3>Не удалось открыть задачу</h3>
+    <p>{{ errorMessage() }}</p>
+    <button class="button button-secondary" type="button" (click)="load()">Повторить</button>
+  </section>
+} @else if (ticket(); as item) {
+  <div class="ticket-details-layout">
+    <div class="ticket-details-main">
+      <section class="panel ticket-overview-panel">
+        <div class="ticket-detail-top">
+          <span class="ticket-number">{{ item.ticketNumber }}</span>
+          <div class="ticket-badges">
+            <span class="status-pill" [class]="'status-pill status-' + item.status.toLowerCase()">{{ item.status | statusLabel }}</span>
+            <span class="priority-pill" [class]="'priority-pill priority-' + item.priority.toLowerCase()">{{ item.priority | priorityLabel }}</span>
+          </div>
+        </div>
+        <h2 class="ticket-detail-title">{{ item.title }}</h2>
+        <p class="ticket-description">{{ item.description }}</p>
+        <div class="ticket-detail-meta">
+          <div><span>Автор</span><strong>{{ item.createdBy }}</strong></div>
+          <div><span>Исполнитель</span><strong>{{ item.assignee }}</strong></div>
+          <div><span>Создана</span><strong>{{ item.createdAt | date:'dd.MM.yyyy, HH:mm' }}</strong></div>
+          <div><span>Обновлена</span><strong>{{ item.updatedAt | date:'dd.MM.yyyy, HH:mm' }}</strong></div>
+        </div>
+        @if (item.assignee === 'Свободна' && item.status === 'Open') {
+          <button class="button button-primary claim-detail-button" type="button" [disabled]="claiming()" (click)="claim()">
+            {{ claiming() ? 'Назначаем…' : '＋ Взять задачу в работу' }}
+          </button>
+        }
+      </section>
+      <section class="panel comments-panel">
+        <div class="section-heading">
+          <div><span class="eyebrow">ОБСУЖДЕНИЕ</span><h2>Комментарии <span class="heading-count">{{ item.comments.length }}</span></h2></div>
+        </div>
+        @if (item.comments.length) {
+          <div class="comment-list">
+            @for (comment of item.comments; track comment.id) {
+              <article class="comment-row">
+                <span class="comment-avatar">{{ comment.authorName.slice(0, 1) }}</span>
+                <div class="comment-content">
+                  <div class="comment-meta">
+                    <strong>{{ comment.authorName }}</strong>
+                    <time>{{ comment.createdAt | date:'dd.MM.yyyy, HH:mm' }}</time>
+                  </div>
+                  <p>{{ comment.text }}</p>
+                </div>
+              </article>
+            }
+          </div>
+        } @else {
+          <div class="empty-inline">Пока нет комментариев. Добавьте первое сообщение.</div>
+        }
+        @if (item.status !== 'Done') {
+          <form class="comment-form" [formGroup]="commentForm" (ngSubmit)="addComment()">
+            <textarea rows="3" formControlName="text" placeholder="Напишите комментарий…"></textarea>
+            <div class="comment-form-footer">
+              <small>Сообщение будет добавлено в историю задачи.</small>
+              <button class="button button-primary button-small" type="submit" [disabled]="sendingComment()">
+                {{ sendingComment() ? 'Отправляем…' : 'Отправить' }}
+                <span>→</span>
+              </button>
+            </div>
+          </form>
+        } @else {
+          <div class="form-note">Задача выполнена. Добавление комментариев недоступно.</div>
+        }
+      </section>
+    </div>
+    <aside class="ticket-details-aside">
+      <section class="panel workflow-panel">
+        <span class="eyebrow">УПРАВЛЕНИЕ</span>
+        <h3>Изменить статус</h3>
+        <p>Доступные переходы определяются текущим статусом задачи.</p>
+        @if (allowedTransitions().length) {
+          <div class="workflow-actions">
+            @for (status of allowedTransitions(); track status) {
+              <button class="workflow-button" type="button" [disabled]="changingStatus()" (click)="changeStatus(status)">
+                <span>{{ status | statusLabel }}</span>
+                <span>→</span>
+              </button>
+            }
+          </div>
+        } @else {
+          <div class="form-note">Для текущего статуса переходы не предусмотрены.</div>
+        }
+      </section>
+      <section class="panel history-panel">
+        <span class="eyebrow">АКТИВНОСТЬ</span>
+        <h3>История задачи</h3>
+        @if (item.history.length) {
+          <div class="history-list">
+            @for (entry of item.history; track entry.id) {
+              <article class="history-item">
+                <span class="history-dot"></span>
+                <div>
+                  <strong>{{ historyTitle(entry.eventType) }}</strong>
+                  <p>{{ historyDescription(entry) }}</p>
+                  <small>{{ entry.changedBy }} · {{ entry.createdAt | date:'dd.MM.yyyy, HH:mm' }}</small>
+                </div>
+              </article>
+            }
+          </div>
+        } @else {
+          <p class="muted-copy">История пока пуста.</p>
+        }
+      </section>
+    </aside>
+  </div>
+}

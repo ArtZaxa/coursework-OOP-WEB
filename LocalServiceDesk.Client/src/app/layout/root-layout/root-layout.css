@@ -1,0 +1,12 @@
+/* Стили оболочки Root Administrator. */
+.root-sidebar {
+  background: #20243a;
+}
+.root-brand-mark {
+  background: linear-gradient(145deg, #d39a54, #a96d3b);
+  box-shadow: 0 5px 14px rgba(211,154,84,.18);
+}
+.root-avatar {
+  color: #9d6e38;
+  background: #f8ead8;
+}

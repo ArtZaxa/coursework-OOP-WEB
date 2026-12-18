@@ -1,0 +1,49 @@
+<!-- Очередь заявок, ожидающих решения Root Administrator. -->
+<div class="page-heading page-heading-with-action">
+  <h1>Верификация пользователей</h1>
+  <button class="button button-secondary" type="button" (click)="load()" [disabled]="loading()">↻ Обновить</button>
+</div>
+@if (loading()) {
+  <div class="skeleton-panel"></div>
+} @else if (errorMessage()) {
+  <section class="panel error-panel">
+    <h3>Не удалось загрузить очередь</h3>
+    <p>{{ errorMessage() }}</p>
+    <button class="button button-secondary" type="button" (click)="load()">Повторить</button>
+  </section>
+} @else if (registrations().length) {
+  <section class="panel registrations-panel">
+    <div class="registrations-header">
+      <h2>Заявки на регистрацию</h2>
+      <span class="pending-counter">{{ registrations().length }}</span>
+    </div>
+    @for (user of registrations(); track user.id) {
+      <article class="registration-row">
+        <span class="avatar registration-avatar">{{ (user.firstName + ' ' + user.lastName) | initials }}</span>
+        <div class="registration-user">
+          <strong>{{ user.firstName }} {{ user.lastName }}</strong>
+          <small>{{ user.email }}</small>
+          <span>Заявка от {{ user.createdAt | date:'dd.MM.yyyy, HH:mm' }}</span>
+        </div>
+        <span class="pending-status"><i></i>Ожидает</span>
+        <div class="registration-actions">
+          <button class="button button-primary button-small" type="button" [disabled]="processingId() === user.id" (click)="approve(user)">
+            {{ processingId() === user.id ? '…' : 'Одобрить' }}
+          </button>
+          <button
+            class="button button-danger-ghost button-small"
+            type="button"
+            [disabled]="processingId() === user.id"
+            (click)="reject(user)">
+            Отклонить
+          </button>
+        </div>
+      </article>
+    }
+  </section>
+} @else {
+  <section class="panel empty-state">
+    <div class="empty-icon success-empty">✓</div>
+    <h3>Очередь пуста</h3>
+  </section>
+}

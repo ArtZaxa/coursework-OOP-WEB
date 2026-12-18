@@ -1,0 +1,51 @@
+<div class="page-heading">
+  <span class="eyebrow">ВХОДЯЩИЕ</span>
+  <h1>Приглашения</h1>
+  <p>Принимайте приглашения, чтобы получить доступ к рабочим группам.</p>
+</div>
+@if (loading()) {
+  <div class="skeleton-panel"></div>
+} @else if (errorMessage()) {
+  <section class="panel error-panel">
+    <h3>Не удалось загрузить приглашения</h3>
+    <p>{{ errorMessage() }}</p>
+    <button class="button button-secondary" type="button" (click)="load()">Повторить</button>
+  </section>
+} @else if (invitations().length) {
+  <div class="invitation-list">
+    @for (invite of invitations(); track invite.invitationId) {
+      <article class="panel invitation-card">
+        <div class="invitation-icon">✉</div>
+        <div class="invitation-content">
+          <span class="eyebrow">ПРИГЛАШЕНИЕ В ГРУППУ</span>
+          <h2>{{ invite.groupName }}</h2>
+          <p>Приглашение от <strong>{{ invite.invitedByName || 'администратора группы' }}</strong></p>
+          <small>Получено {{ invite.createdAt | date:'dd.MM.yyyy, HH:mm' }}</small>
+        </div>
+        <div class="invitation-actions">
+          <button
+            class="button button-primary button-small"
+            type="button"
+            [disabled]="processingId() === invite.invitationId"
+            (click)="accept(invite)">
+            {{ processingId() === invite.invitationId ? 'Обрабатываем…' : 'Принять' }}
+          </button>
+          <button
+            class="button button-quiet button-small"
+            type="button"
+            [disabled]="processingId() === invite.invitationId"
+            (click)="decline(invite)">
+            Отклонить
+          </button>
+        </div>
+      </article>
+    }
+  </div>
+} @else {
+  <section class="panel empty-state">
+    <div class="empty-icon">✉</div>
+    <h3>Новых приглашений нет</h3>
+    <p>Когда администратор группы пригласит вас, заявка появится здесь.</p>
+    <a class="text-link" routerLink="/dashboard/groups">Посмотреть мои группы <span>→</span></a>
+  </section>
+}

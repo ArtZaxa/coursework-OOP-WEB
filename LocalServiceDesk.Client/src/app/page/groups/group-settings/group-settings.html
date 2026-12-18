@@ -1,0 +1,25 @@
+<div class="page-heading">
+  <a class="back-link" [routerLink]="['/dashboard/groups', groupId, 'board']">← Назад к доске</a>
+  <h1>Настройки группы</h1>
+</div>
+@if (errorMessage()) {
+  <section class="panel error-panel">
+    <p>{{ errorMessage() }}</p>
+  </section>
+}
+@if (group(); as item) {
+  <section class="panel settings-summary">
+    <div class="settings-group-mark">{{ item.name.slice(0, 1).toUpperCase() }}</div>
+    <div>
+      <h2>{{ item.name }}</h2>
+      <p>{{ item.description || 'Описание не указано.' }}</p>
+      <span class="role-pill role-admin">{{ item.role === 'Administrator' ? 'Вы администратор' : 'Участник' }}</span>
+    </div>
+  </section>
+}
+<section class="panel unavailable-panel">
+  <div class="unavailable-icon">⚙</div>
+  <div>
+    <h2>Редактирование настроек пока недоступно</h2>
+  </div>
+</section>

@@ -1,0 +1,5 @@
+<router-outlet />
+<app-toast-container
+  [toasts]="notifications.toasts()"
+  (dismiss)="closeMessage($event)"
+/>

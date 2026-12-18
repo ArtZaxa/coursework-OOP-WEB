@@ -1,0 +1,99 @@
+@hostname = localhost
+@port = 5287
+@host = http://{{hostname}}:{{port}}
+@groupId = REPLACE_WITH_GROUP_GUID
+@ticketId = REPLACE_WITH_TICKET_GUID
+@userId = REPLACE_WITH_USER_GUID
+
+### Получение CSRF request-токена
+# Перед POST, PUT, PATCH и DELETE получите requestToken и передайте его в X-XSRF-TOKEN.
+GET {{host}}/api/auth/csrf
+
+### Проверка статуса публичной регистрации
+GET {{host}}/api/auth/registration-status
+
+### Регистрация обычного пользователя (потребуется одобрение Root)
+POST {{host}}/api/auth/register
+Content-Type: application/json
+X-XSRF-TOKEN: REPLACE_WITH_REQUEST_TOKEN
+
+{
+  "email": "user@example.local",
+  "password": "REPLACE_WITH_A_TEST_PASSWORD",
+  "firstName": "Тест",
+  "lastName": "Пользователь"
+}
+
+### Вход — используйте свои локальные тестовые данные
+POST {{host}}/api/auth/login
+Content-Type: application/json
+X-XSRF-TOKEN: REPLACE_WITH_REQUEST_TOKEN
+
+{
+  "email": "REPLACE_WITH_EMAIL",
+  "password": "REPLACE_WITH_PASSWORD"
+}
+
+### Текущий пользователь
+GET {{host}}/api/auth/me
+
+### Выход
+POST {{host}}/api/auth/logout
+Content-Type: application/json
+X-XSRF-TOKEN: REPLACE_WITH_REQUEST_TOKEN
+
+{}
+
+### Очередь регистраций (только Root)
+GET {{host}}/api/root/registrations
+
+### Глобальные настройки регистрации (только Root)
+GET {{host}}/api/root/settings
+
+### Справочник аккаунтов (только Root)
+GET {{host}}/api/root/users?page=1&pageSize=25
+
+### История модерации аккаунта (только Root)
+GET {{host}}/api/root/users/{{userId}}/moderation-history
+
+### Мои группы
+GET {{host}}/api/groups
+
+### Сведения о группе
+GET {{host}}/api/groups/{{groupId}}
+
+### Участники группы (только администратор группы)
+GET {{host}}/api/groups/{{groupId}}/members
+
+### Справочник доступных пользователей (только администратор группы)
+GET {{host}}/api/groups/{{groupId}}/directory
+
+### Исходящие приглашения группы (только администратор группы)
+GET {{host}}/api/groups/{{groupId}}/invitations
+
+### Входящие приглашения
+GET {{host}}/api/invitations
+
+### Доска задач группы
+GET {{host}}/api/tickets/group/{{groupId}}
+
+### Все задачи доступных групп
+GET {{host}}/api/tickets
+
+### Карточка задачи
+GET {{host}}/api/tickets/{{ticketId}}
+
+### История задачи
+GET {{host}}/api/tickets/{{ticketId}}/history
+
+### Dashboard
+GET {{host}}/api/dashboard/summary
+
+### Мои задачи
+GET {{host}}/api/dashboard/my-tasks
+
+### Последняя активность
+GET {{host}}/api/dashboard/recent-activity?count=10
+
+### Проверка подключения к PostgreSQL
+GET {{host}}/api/health/db

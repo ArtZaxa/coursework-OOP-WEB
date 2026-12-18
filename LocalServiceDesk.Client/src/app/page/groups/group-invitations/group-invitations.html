@@ -1,0 +1,49 @@
+<div class="page-heading">
+  <a class="back-link" [routerLink]="['/dashboard/groups', groupId, 'members']">← К участникам</a>
+  <h1>Пригласить пользователя</h1>
+  <p>{{ group()?.name || 'Рабочая группа' }}</p>
+</div>
+<section class="panel invite-form-panel">
+  <div class="invite-illustration">✉</div>
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <label class="form-field">
+      <span>Имя, фамилия или email</span>
+      <input type="search" formControlName="email" placeholder="Найти пользователя"
+             autocomplete="off" [readOnly]="sending()" (input)="search()">
+      <small class="field-error" [hidden]="!submitted() || form.controls.email.valid">Выберите пользователя или введите корректный email.</small>
+    </label>
+    <!-- Список содержит только тех, кого ещё можно пригласить в эту группу. -->
+    <div class="directory" aria-label="Доступные пользователи" role="group">
+      @if (loading()) {
+        <p role="status">Поиск…</p>
+      } @else if (directoryError()) {
+        <p role="alert">{{ directoryError() }}</p>
+        <button type="button" class="button button-secondary" (click)="loadDirectory()">Повторить</button>
+      } @else {
+        @for (user of users(); track user.userId) {
+          <button type="button" class="person" [disabled]="sending()"
+                  [attr.aria-pressed]="form.controls.email.value === user.email"
+                  (click)="selectUser(user)">
+            <strong>{{ user.firstName }} {{ user.lastName }}</strong>
+            <span>{{ user.email }}</span>
+          </button>
+        } @empty {
+          <p role="status">Нет доступных пользователей.</p>
+        }
+        @if (users().length === 50) {
+          <p>Показаны первые 50 пользователей. Уточните поиск.</p>
+        }
+      }
+    </div>
+    @if (errorMessage()) {
+      <div class="form-alert form-alert-error">{{ errorMessage() }}</div>
+    }
+    <div class="form-actions">
+      <a class="button button-secondary" [routerLink]="['/dashboard/groups', groupId, 'members']">Отмена</a>
+      <button class="button button-primary" type="submit" [disabled]="sending()">
+        {{ sending() ? 'Отправляем…' : 'Отправить приглашение' }}
+        <span class="button-arrow">→</span>
+      </button>
+    </div>
+  </form>
+</section>

@@ -1,0 +1,22 @@
+{
+  "Servers": {
+    "1": {
+      "Name": "Local Service Desk — main",
+      "Group": "Local Service Desk",
+      "Host": "db",
+      "Port": 5432,
+      "MaintenanceDB": "local_service_desk",
+      "Username": "local_service_desk_app",
+      "SSLMode": "prefer"
+    },
+    "2": {
+      "Name": "Local Service Desk — tests",
+      "Group": "Local Service Desk",
+      "Host": "test-db",
+      "Port": 5432,
+      "MaintenanceDB": "local_service_desk_test",
+      "Username": "local_service_desk_test_app",
+      "SSLMode": "prefer"
+    }
+  }
+}

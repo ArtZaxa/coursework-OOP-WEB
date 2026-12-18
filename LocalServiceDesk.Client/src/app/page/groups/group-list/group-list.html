@@ -1,0 +1,67 @@
+<div class="page-heading page-heading-with-action">
+  <div><span class="eyebrow">МОИ ГРУППЫ</span><h1>Мои группы</h1><p>Команды, к которым у вас есть доступ.</p></div>
+  <button class="button button-primary" type="button" (click)="toggleCreate()">
+    <span>{{ showCreate() ? 'Закрыть форму' : '＋ Создать группу' }}</span>
+  </button>
+</div>
+@if (showCreate()) {
+  <section class="panel create-panel">
+    <div class="panel-heading">
+      <div>
+        <span class="eyebrow">НОВАЯ ГРУППА</span>
+        <h2>Создать рабочую группу</h2>
+        <p>Вы автоматически станете первым администратором группы.</p>
+      </div>
+    </div>
+    <form class="create-group-form" [formGroup]="form" (ngSubmit)="create()">
+      <label class="form-field">
+        <span>Название группы</span>
+        <input formControlName="name" placeholder="Например, IT Support">
+        <small class="field-error" [hidden]="!form.controls.name.touched || form.controls.name.valid">Укажите название группы.</small>
+      </label>
+      <label class="form-field">
+        <span>Описание <small class="optional-label">необязательно</small></span>
+        <input formControlName="description" placeholder="Чем занимается команда?">
+      </label>
+      <button class="button button-primary" type="submit" [disabled]="creating()">{{ creating() ? 'Создаём…' : 'Создать группу' }}</button>
+    </form>
+  </section>
+}
+@if (loading()) {
+  <div class="skeleton-grid"><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div></div>
+} @else if (errorMessage()) {
+  <section class="panel error-panel">
+    <h3>Не удалось загрузить группы</h3>
+    <p>{{ errorMessage() }}</p>
+    <button class="button button-secondary" type="button" (click)="load()">Повторить</button>
+  </section>
+} @else if (groups().length) {
+  <div class="groups-grid">
+    @for (group of groups(); track group.id) {
+      <article class="group-card">
+        <div class="group-card-top">
+          <span class="group-mark group-mark-large">{{ group.name.slice(0, 1).toUpperCase() }}</span>
+          <span class="role-pill" [class.role-admin]="group.role === 'Administrator'">
+            {{ group.role === 'Administrator' ? 'Администратор' : 'Участник' }}
+          </span>
+        </div>
+        <h2>{{ group.name }}</h2>
+        <p>{{ group.description || 'Описание не добавлено.' }}</p>
+        <div class="group-card-divider"></div>
+        <div class="group-card-actions">
+          <a class="button button-primary button-small" [routerLink]="['/dashboard/groups', group.id, 'board']">Открыть доску <span>→</span></a>
+          @if (group.role === 'Administrator') {
+            <a class="icon-button" [routerLink]="['/dashboard/groups', group.id, 'members']" title="Участники">♙</a>
+          }
+        </div>
+      </article>
+    }
+  </div>
+} @else {
+  <section class="panel empty-state">
+    <div class="empty-icon">▦</div>
+    <h3>Вы пока не состоите в группах</h3>
+    <p>Создайте группу или примите приглашение от администратора.</p>
+    <button class="button button-primary" type="button" (click)="toggleCreate()">Создать первую группу</button>
+  </section>
+}

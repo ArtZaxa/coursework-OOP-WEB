@@ -1,0 +1,81 @@
+<div class="page-heading">
+  <a class="back-link" [routerLink]="['/dashboard/groups', groupId, 'board']">← Назад к доске</a>
+  <span class="eyebrow">УПРАВЛЕНИЕ ГРУППОЙ</span>
+  <h1>Участники</h1>
+  <p>{{ group()?.name || 'Рабочая группа' }} · управление составом и ролями.</p>
+</div>
+<div class="members-toolbar">
+  <div><strong>{{ members().length }}</strong> активных участников</div>
+  <a class="button button-primary" [routerLink]="['/dashboard/groups', groupId, 'invitations']">＋ Пригласить пользователя</a>
+</div>
+@if (loading()) {
+  <div class="skeleton-panel"></div>
+} @else if (errorMessage()) {
+  <section class="panel error-panel">
+    <h3>Не удалось загрузить участников</h3>
+    <p>{{ errorMessage() }}</p>
+    <button class="button button-secondary" type="button" (click)="load()">Повторить</button>
+  </section>
+} @else {
+  <section class="panel members-panel">
+    <div class="members-header"><span>УЧАСТНИК</span><span>РОЛЬ</span><span>ДЕЙСТВИЯ</span></div>
+    @for (member of members(); track member.userId) {
+      <article class="member-row">
+        <div class="member-person">
+          <span class="avatar member-avatar">{{ (member.firstName + ' ' + member.lastName) | initials }}</span>
+          <div>
+            <strong>{{ member.firstName }} {{ member.lastName }}</strong>
+            <small>
+              {{ member.email }}
+              @if (member.userId === currentUserId()) {
+                <span class="you-tag">Это вы</span>
+              }
+            </small>
+          </div>
+        </div>
+        <div>
+          <span class="role-pill" [class.role-admin]="member.role === 'Administrator'">
+            {{ member.role === 'Administrator' ? 'Администратор' : 'Участник' }}
+          </span>
+        </div>
+        <div class="member-actions">
+          @if (member.role === 'Member') {
+            <button
+              class="button button-quiet button-small"
+              type="button"
+              [disabled]="processingId() === member.userId"
+              (click)="promote(member)">
+              Назначить админом
+            </button>
+            <button
+              class="icon-button danger-icon"
+              type="button"
+              title="Удалить из группы"
+              [disabled]="processingId() === member.userId"
+              (click)="remove(member)">
+              ×
+            </button>
+          } @else if (member.userId === currentUserId() && adminCount() > 1) {
+            <button
+              class="button button-quiet button-small"
+              type="button"
+              [disabled]="processingId() === member.userId"
+              (click)="demote(member)">
+              Отказаться от роли
+            </button>
+          } @else if (member.role === 'Administrator') {
+            <span class="muted-copy">Администратор группы</span>
+          }
+        </div>
+      </article>
+    } @empty {
+      <div class="empty-inline">В группе пока нет участников.</div>
+    }
+  </section>
+  <div class="info-note">
+    <span>i</span>
+    <p>
+      В группе должен оставаться хотя бы один действующий администратор. Другого администратора нельзя удалить; сначала он должен добровольно отказаться от роли, если в группе есть ещё один администратор.
+    </p>
+  </div>
+}

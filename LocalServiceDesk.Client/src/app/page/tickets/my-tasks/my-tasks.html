@@ -1,0 +1,55 @@
+<div class="page-heading">
+  <h1>Мои задачи</h1>
+</div>
+@if (loading()) {
+  <div class="skeleton-panel"></div>
+} @else if (errorMessage()) {
+  <section class="panel error-panel">
+    <h3>Не удалось загрузить задачи</h3>
+    <p>{{ errorMessage() }}</p>
+    <button class="button button-secondary" type="button" (click)="load()">Повторить</button>
+  </section>
+} @else if (tasks().length) {
+  <section class="panel table-panel">
+    <div class="table-toolbar">
+      <div><strong>{{ tasks().length }}</strong> назначено на вас</div>
+    </div>
+    <div class="task-table-wrap">
+      <table class="task-table">
+        <thead><tr><th>Задача</th><th>Группа</th><th>Приоритет</th><th>Статус</th><th>Создана</th><th></th></tr></thead>
+        <tbody>
+          @for (entry of tasks(); track entry.ticket.id) {
+            <tr>
+              <td>
+                <a class="table-ticket-link" [routerLink]="['/dashboard/tickets', entry.ticket.id]">
+                  <strong>{{ entry.ticket.title }}</strong>
+                  <small>{{ entry.ticket.ticketNumber }}</small>
+                </a>
+              </td>
+              <td>{{ entry.groupName }}</td>
+              <td>
+                <span class="priority-pill" [class]="'priority-pill priority-' + entry.ticket.priority.toLowerCase()">
+                  {{ entry.ticket.priority | priorityLabel }}
+                </span>
+              </td>
+              <td>
+                <span class="status-pill" [class]="'status-pill status-' + entry.ticket.status.toLowerCase()">
+                  {{ entry.ticket.status | statusLabel }}
+                </span>
+              </td>
+              <td>{{ entry.ticket.createdAt | date:'dd.MM.yyyy' }}</td>
+              <td><a class="row-arrow" [routerLink]="['/dashboard/tickets', entry.ticket.id]">→</a></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+} @else {
+  <section class="panel empty-state">
+    <div class="empty-icon">✓</div>
+    <h3>У вас пока нет назначенных задач</h3>
+    <p>Откройте доску своей группы и возьмите свободную задачу в работу.</p>
+    <a class="button button-primary" routerLink="/dashboard/groups">Найти задачу <span>→</span></a>
+  </section>
+}
