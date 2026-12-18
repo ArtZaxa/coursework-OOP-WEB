@@ -86,13 +86,16 @@
             @for (status of allowedTransitions(); track status) {
               @if (status == "InProgress") {
                 <button class="workflow-button" type="button" [disabled]="changingStatus()" (click)="claim()">
+                  <span>{{ status | statusLabel }}</span>
+                  <span>→</span>
+                </button>
               }
               @else{
                 <button class="workflow-button" type="button" [disabled]="changingStatus()" (click)="changeStatus(status)">
+                  <span>{{ status | statusLabel }}</span>
+                  <span>→</span>
+                </button>
               }
-                <span>{{ status | statusLabel }}</span>
-                <span>→</span>
-              </button>
             }
           </div>
         } @else {
