@@ -25,7 +25,6 @@
   transform: rotate(var(--angle, 0deg));
 }
 .group-card:hover {
-  transform: translateY(-2px);
   border-color: #a7b42b;
 }
 .group-card-top {
