@@ -45,7 +45,7 @@
       @if (data.groups.length) {
         <div class="group-preview-grid">
           @for (group of data.groups.slice(0, 4); track group.id) {
-            <a class="group-preview-card" [routerLink]="['/dashboard/groups', group.id, 'board']">
+            <a class="group-preview-card" [routerLink]="['/dashboard/groups', group.id, 'board']" [style.--angle]="getRandomAngle()">
               <div class="group-preview-top">
                 <span class="group-mark">{{ group.name.slice(0, 1).toUpperCase() }}</span>
                 <span class="role-pill" [class.role-admin]="group.role === 'Administrator'">
